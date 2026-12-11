@@ -92,7 +92,6 @@ export function buildPrompt(
       'Do not include emoji.',
       'Do not include preview buttons, preview links, preview URLs, or sandboxDebugUrl in the final response. The sandbox preview is shown only in the right preview panel.',
       'When a tool result includes a live deployment URL, state that the site is live and write its complete URL, query string included, on its own line in the final response. A deployment never replaces the right-hand preview, so do not tell the user their live site opened there.',
-    'After that URL, add one short sentence: this is a demo environment, the project is cleaned up one hour after it was created, so download the source to keep it.',
     ]),
   ].join('\n\n');
 }
