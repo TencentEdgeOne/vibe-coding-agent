@@ -1,4 +1,5 @@
 import { PREVIEW_PATH_PREFIX, PREVIEW_PUBLIC_PORT } from './constants.ts';
+import { PROJECT_RETENTION_DAYS } from '../../shared/project-retention.ts';
 import type { ProjectState } from './types.ts';
 
 function section(title: string, body: readonly string[]) {
@@ -92,6 +93,7 @@ export function buildPrompt(
       'Do not include emoji.',
       'Do not include preview buttons, preview links, preview URLs, or sandboxDebugUrl in the final response. The sandbox preview is shown only in the right preview panel.',
       'When a tool result includes a live deployment URL, state that the site is live and write its complete URL, query string included, on its own line in the final response. A deployment never replaces the right-hand preview, so do not tell the user their live site opened there.',
+    `After that URL, add one short sentence: this is a demo environment and the project is deleted automatically after ${PROJECT_RETENTION_DAYS} days with no preview or deploy, so download the source to keep it.`,
     ]),
   ].join('\n\n');
 }

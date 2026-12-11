@@ -4,6 +4,7 @@ import { isSitePublishRequest } from '../shared/site-publish.ts';
 import { rewritePreviewPathsForPublish } from '../agents/_lib/site/rewrite.ts';
 import { resolveMakersProjectName } from '../agents/_lib/makers/project.ts';
 import { buildPrompt } from '../agents/_lib/prompt.ts';
+import { VIBE_PROJECT_NAME_PATTERN } from '../shared/project-retention.ts';
 
 test('a publish button sentence is recognized and a coding request is not', () => {
   assert.equal(isSitePublishRequest('把当前站点发布上线'), true);
@@ -19,12 +20,12 @@ test('published Vite config drops the sandbox preview prefix', () => {
   );
 });
 
-test('a conversation owns a vibe- site name without embedding its id', () => {
+test('a conversation owns a vibe-app- site name without embedding its id', () => {
   const name = resolveMakersProjectName(
     { env: {} },
     { created: false, sessionDir: 'projects/conversation-1', appDir: 'projects/conversation-1/app' },
   );
-  assert.match(name, /^vibe-[0-9a-f]{10}$/);
+  assert.match(name, VIBE_PROJECT_NAME_PATTERN);
   assert.equal(name.includes('conversation'), false);
 });
 

@@ -13,6 +13,7 @@ import {
 } from '../makers/project.ts';
 import { readBuildScript } from './preview-launch.ts';
 import { rewritePublishZip } from './rewrite.ts';
+import { touchMakersProject } from '../makers/heartbeat.ts';
 
 export class SiteBuildError extends Error {
   constructor(log: string) {
@@ -141,6 +142,9 @@ export async function publishStaticSite(
       resolveConversationPublishArea(state),
       state.makersApiRegion,
     );
+    // This path publishes without prepareMakersSession, so it marks the
+    // project active itself; see heartbeat.ts.
+    await touchMakersProject(token, projectName, state.makersApiRegion);
     const deployment = await makers.deployments.deploy({
       projectId,
       artifact: { archive: tmpZip },

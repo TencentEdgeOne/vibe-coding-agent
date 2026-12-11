@@ -53,6 +53,15 @@ const deployment = await makers.deployments.deploy({
 
 See [Makers SDK](https://pages.edgeone.ai/document/sdk-overview) for the integration details.
 
+## Project retention and cleanup
+
+Every conversation creates a Makers project on its **first preview**, named `vibe-app-<12 hex>` (same in both templates). Each preview and deploy writes the current time to the project env var `VIBE_LAST_ACTIVE_AT` with `API_TOKEN`.
+
+The `vibe-cleaner` project in the same workspace runs daily and deletes conversation projects with no preview or deploy for 1 day. Users see this notice on the deploy card and in the reply after a deploy.
+
+- Retention: `PROJECT_RETENTION_DAYS` in `shared/project-retention.ts`; keep it equal to `RETENTION_DAYS` in `vibe-cleaner`.
+- A name pinned with `MAKERS_DEPLOY_PROJECT_NAME` is never cleaned up.
+
 ## Local debug and deploy
 
 ### Start local development
